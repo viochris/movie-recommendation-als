@@ -8,6 +8,7 @@ Personalized movie recommendations learned purely from rating patterns, built on
 ![ALS](https://img.shields.io/badge/Model-ALS%20(Spark%20MLlib)-orange?style=flat)
 ![Matplotlib](https://img.shields.io/badge/Viz-Matplotlib%20%2B%20Seaborn-11557C?style=flat)
 ![MovieLens](https://img.shields.io/badge/Dataset-MovieLens%20Latest%20Small-purple?style=flat)
+[![Kaggle](https://img.shields.io/badge/Notebook-Kaggle-20BEFF?style=flat&logo=kaggle&logoColor=white)](https://www.kaggle.com/code/viochristian/movie-recomendation-als)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat)
 
 ## 📌 Overview
@@ -15,6 +16,8 @@ Personalized movie recommendations learned purely from rating patterns, built on
 This repository contains a Jupyter/Kaggle notebook that builds a collaborative filtering movie recommender using **Alternating Least Squares (ALS)** matrix factorization, implemented with **Apache Spark's MLlib** (`pyspark.ml.recommendation.ALS`), trained on the same **MovieLens "latest small" dataset** used throughout this line of work (100,836 ratings from 610 users across 9,721 rated movies).
 
 The notebook covers the same data foundation as its companion SVD-based project (loading and validating all four raw MovieLens CSVs, auditing and resolving duplicate movie IDs against external IMDb/TMDb identifiers, and running exploratory data analysis), then diverges at the modeling stage. Instead of a single-machine, `scikit-surprise`-based SVD model, this version initializes a Spark session, converts the cleaned ratings into a Spark DataFrame, trains an ALS model with 5-fold cross-validation, runs a small hyperparameter grid search, refits the best configuration on the full dataset, and generates personalized top-10 recommendations using Spark's own `recommendForUserSubset` API before saving the trained model to disk.
+
+The complete notebook, including every EDA plot and print output, is also published on Kaggle: **[movie-recomendation-als](https://www.kaggle.com/code/viochristian/movie-recomendation-als)**.
 
 ### ✨ Key Features
 * 📂 **Structured multi-file ingestion.** All four MovieLens CSVs (`movies`, `ratings`, `tags`, `links`) are loaded with a repeatable diagnostic routine covering head/tail/sample previews, dtypes, summary statistics, missing values, duplicated rows, and per-column unique value counts.
